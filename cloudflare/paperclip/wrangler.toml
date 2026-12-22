@@ -1,0 +1,16 @@
+name = "paperclip-document-vault"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "paperclip-documents"
+database_id = "replace-with-your-d1-database-id"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "paperclip-documents"
+
+[vars]
+ASSET_TTL_SECONDS = "3600"
+MAX_UPLOAD_BYTES = "26214400"

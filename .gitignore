@@ -1,0 +1,28 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data and backups
+backups/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+tests/tmp*/
+
+# Node / Cloudflare Worker
+node_modules/
+.wrangler/
+.dev.vars
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

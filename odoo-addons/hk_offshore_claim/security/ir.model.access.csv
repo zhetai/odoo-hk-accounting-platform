@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_offshore_claim_wizard_readonly,offshore.claim.wizard.readonly,model_offshore_claim_wizard,account.group_account_readonly,1,1,1,1
+access_offshore_claim_wizard_manager,offshore.claim.wizard.manager,model_offshore_claim_wizard,account.group_account_manager,1,1,1,1
+access_offshore_claim_line_readonly,offshore.claim.line.readonly,model_offshore_claim_line,account.group_account_readonly,1,1,1,1
+access_offshore_claim_line_manager,offshore.claim.line.manager,model_offshore_claim_line,account.group_account_manager,1,1,1,1

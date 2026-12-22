@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit and static tests
+        run: python -m unittest discover -s tests -v
+      - name: Compile Python
+        run: python -m compileall -q chart-of-accounts odoo-addons scripts tests
+
+      - name: Shell syntax
+        run: bash -n docker/odoo-entrypoint.sh scripts/*.sh
+
+      - name: Compose config
+        env:
+          POSTGRES_PASSWORD: test-only-password
+          ODOO_ADMIN_PASSWD: test-only-master-password
+        run: docker compose config >/dev/null
+
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare/paperclip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: cloudflare/paperclip/pnpm-lock.yaml
+      - name: Install Worker dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Type-check Worker
+        run: pnpm typecheck

@@ -1,0 +1,40 @@
+# Hong Kong SME-FRS chart of accounts for a cross-border services company.
+# account_type values use the Odoo 18 account.account selection.
+# Lines beginning with # are ignored by import_coa.py.
+code,name,account_type,section
+1010,Cash,asset_cash,Bank and cash
+1020,Bank,asset_cash,Bank and cash
+1100,Accounts receivable,asset_receivable,Current assets
+1101,Amounts due from related parties,asset_receivable,Current assets
+1200,Other receivables,asset_receivable,Current assets
+1300,Prepayments,asset_prepayments,Current assets
+1400,Inventory,asset_current,Current assets
+1500,Property and equipment,asset_fixed,Non-current assets
+1510,Accumulated depreciation,asset_non_current,Non-current assets
+2010,Accounts payable,liability_payable,Current liabilities
+2020,Amounts due to related parties,liability_payable,Current liabilities
+2100,Accrued payroll,liability_current,Current liabilities
+2200,Taxes payable,liability_current,Current liabilities
+2300,Other payables,liability_current,Current liabilities
+2400,Short-term bank loan,liability_current,Current liabilities
+2500,Long-term bank loan,liability_non_current,Non-current liabilities
+3010,Share capital,equity,Equity
+3020,Retained earnings,equity,Equity
+4010,Revenue - onshore,income,Revenue
+4020,Revenue - offshore,income,Revenue
+4090,Other income,income_other,Revenue
+5010,Subcontract production,expense_direct_cost,Cost of revenue
+5020,Salaries,expense,Operating expenses
+5030,MPF contributions,expense,Operating expenses
+5040,Office rent,expense,Operating expenses
+5050,Rates and management fees,expense,Operating expenses
+5060,Utilities,expense,Operating expenses
+5070,Professional fees,expense,Operating expenses
+5080,Accounting and secretary fees,expense,Operating expenses
+5090,Bank fees,expense,Operating expenses
+5100,Insurance,expense,Operating expenses
+5110,Travel,expense,Operating expenses
+5120,Communications,expense,Operating expenses
+5130,Depreciation,expense_depreciation,Operating expenses
+5140,Other operating expenses,expense,Operating expenses
+6010,Offshore claim tax expense,expense,Operating expenses
